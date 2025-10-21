@@ -4,7 +4,7 @@ import com.jsonparser.token.JsonToken;
 import com.jsonparser.token.JsonTokenType;
 import com.jsonparser.exceptions.JsonParseException;
 
-public class JsonTokenizer {
+public class JsonTokenizer implements JsonTokenStream {
     private final String input;
     private int pos;
     private final int len;
@@ -19,6 +19,7 @@ public class JsonTokenizer {
         while (pos < len && Character.isWhitespace(input.charAt(pos))) pos++;
     }
 
+    @Override
     public boolean hasNext() {
         return pos < len;
     }
@@ -27,6 +28,7 @@ public class JsonTokenizer {
         return c >= '0' && c <= '9';
     }
 
+    @Override
     public JsonToken nextToken() {
         skipWhitespace();
         if (pos >= len) return null;
@@ -88,4 +90,3 @@ public class JsonTokenizer {
         throw new JsonParseException("Unterminated string");
     }
 }
-

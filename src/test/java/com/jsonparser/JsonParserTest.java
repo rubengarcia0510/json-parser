@@ -7,33 +7,33 @@ import static org.junit.Assert.*;
 public class JsonParserTest {
     @Test
     public void testValidEmptyObject() throws Exception {
-        assertTrue(JsonParser.validate("{}"));
+        assertTrue(JsonValidator.validate("{}"));
     }
 
     @Test
     public void testValidSimpleObject() throws Exception {
-        assertTrue(JsonParser.validate("{\"key\":\"value\"}"));
+        assertTrue(JsonValidator.validate("{\"key\":\"value\"}"));
     }
 
     @Test
     public void testValidTypes() throws Exception {
-        assertTrue(JsonParser.validate("{\"str\":\"abc\",\"num\":123,\"bool\":true,\"null\":null}"));
+        assertTrue(JsonValidator.validate("{\"str\":\"abc\",\"num\":123,\"bool\":true,\"null\":null}"));
     }
 
     @Test
     public void testValidNested() throws Exception {
-        assertTrue(JsonParser.validate("{\"arr\":[1,2,{\"x\":\"y\"}],\"obj\":{}}"));
+        assertTrue(JsonValidator.validate("{\"arr\":[1,2,{\"x\":\"y\"}],\"obj\":{}}"));
     }
 
     @Test
     public void testValidArray() throws Exception {
-        assertTrue(JsonParser.validate("[1,2,3,\"a\",null,true,false]"));
+        assertTrue(JsonValidator.validate("[1,2,3,\"a\",null,true,false]"));
     }
 
     @Test
     public void testInvalidExtraComma() {
         try {
-            JsonParser.validate("{\"a\":1,}\n");
+            JsonValidator.validate("{\"a\":1,}\n");
             fail("Should throw exception");
         } catch (JsonParseException e) {
             // expected
@@ -43,7 +43,7 @@ public class JsonParserTest {
     @Test
     public void testInvalidMissingColon() {
         try {
-            JsonParser.validate("{\"a\" 1}" );
+            JsonValidator.validate("{\"a\" 1}" );
             fail("Should throw exception");
         } catch (JsonParseException e) {
             // expected
@@ -53,7 +53,7 @@ public class JsonParserTest {
     @Test
     public void testInvalidUnclosedObject() {
         try {
-            JsonParser.validate("{\"a\":1" );
+            JsonValidator.validate("{\"a\":1" );
             fail("Should throw exception");
         } catch (JsonParseException e) {
             // expected
@@ -63,7 +63,7 @@ public class JsonParserTest {
     @Test
     public void testInvalidUnclosedArray() {
         try {
-            JsonParser.validate("[1,2,3" );
+            JsonValidator.validate("[1,2,3" );
             fail("Should throw exception");
         } catch (JsonParseException e) {
             // expected
@@ -73,7 +73,7 @@ public class JsonParserTest {
     @Test
     public void testInvalidGarbage() {
         try {
-            JsonParser.validate("notjson" );
+            JsonValidator.validate("notjson" );
             fail("Should throw exception");
         } catch (JsonParseException e) {
             // expected

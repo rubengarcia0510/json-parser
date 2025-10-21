@@ -19,7 +19,7 @@ public class Main {
         }
         var json = sb.toString().trim();
         try {
-            JsonParser.validate(json);
+            JsonValidator.validate(json);
             System.out.println("Valid JSON");
             System.exit(0);
         } catch (JsonParseException e) {

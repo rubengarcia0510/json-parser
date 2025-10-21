@@ -1,26 +1,15 @@
 package com.jsonparser;
 
 import com.jsonparser.exceptions.JsonParseException;
-import com.jsonparser.tokenizer.JsonTokenizer;
+import com.jsonparser.tokenizer.JsonTokenStream;
 import com.jsonparser.token.JsonToken;
 import com.jsonparser.token.JsonTokenType;
 
 public class JsonParser {
-    public static boolean validate(String json) throws JsonParseException {
-        if (json == null) throw new JsonParseException("Input is null");
-        var tokenizer = new JsonTokenizer(json);
-        var parser = new JsonParser(tokenizer);
-        parser.parseValue();
-        if (tokenizer.hasNext()) {
-            throw new JsonParseException("Extra data after valid JSON");
-        }
-        return true;
-    }
-
-    private final JsonTokenizer tokenizer;
+    private final JsonTokenStream tokenizer;
     private JsonToken currentToken;
 
-    private JsonParser(JsonTokenizer tokenizer) {
+    public JsonParser(JsonTokenStream tokenizer) {
         this.tokenizer = tokenizer;
         this.currentToken = tokenizer.nextToken();
     }
@@ -36,7 +25,7 @@ public class JsonParser {
         next();
     }
 
-    private void parseValue() throws JsonParseException {
+    public void parseValue() throws JsonParseException {
         if (currentToken == null) throw new JsonParseException("Empty input");
         switch (currentToken.type) {
             case LEFT_BRACE: parseObject(); break;
