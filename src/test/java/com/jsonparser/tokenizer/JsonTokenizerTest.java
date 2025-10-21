@@ -230,10 +230,12 @@ public class JsonTokenizerTest {
     @Test
     public void testNextTokenInvalidNumberExponent() {
         JsonTokenizer tokenizer = new JsonTokenizer("1e");
-        JsonToken token = tokenizer.nextToken();
-        // El tokenizer actual acepta '1e' como número, pero esto no es válido en JSON
-        assertEquals(JsonTokenType.NUMBER, token.type);
-        assertEquals("1e", token.value);
+        try {
+            tokenizer.nextToken();
+            fail("Should throw exception for number with exponent and no digits");
+        } catch (JsonParseException e) {
+            // expected
+        }
     }
 
     @Test
@@ -330,28 +332,34 @@ public class JsonTokenizerTest {
     @Test
     public void testNextTokenNumberDotNoDigits() {
         JsonTokenizer tokenizer = new JsonTokenizer("1.");
-        JsonToken token = tokenizer.nextToken();
-        // El tokenizer actual acepta '1.' como número, pero esto no es válido en JSON
-        assertEquals(JsonTokenType.NUMBER, token.type);
-        assertEquals("1.", token.value);
+        try {
+            tokenizer.nextToken();
+            fail("Should throw exception for number with dot and no digits");
+        } catch (JsonParseException e) {
+            // expected
+        }
     }
 
     @Test
     public void testNextTokenNumberExponentNoDigits() {
         JsonTokenizer tokenizer = new JsonTokenizer("1e");
-        JsonToken token = tokenizer.nextToken();
-        // El tokenizer actual acepta '1e' como número, pero esto no es válido en JSON
-        assertEquals(JsonTokenType.NUMBER, token.type);
-        assertEquals("1e", token.value);
+        try {
+            tokenizer.nextToken();
+            fail("Should throw exception for number with exponent and no digits");
+        } catch (JsonParseException e) {
+            // expected
+        }
     }
 
     @Test
     public void testNextTokenNumberExponentSignNoDigits() {
         JsonTokenizer tokenizer = new JsonTokenizer("1e-");
-        JsonToken token = tokenizer.nextToken();
-        // El tokenizer actual acepta '1e-' como número, pero esto no es válido en JSON
-        assertEquals(JsonTokenType.NUMBER, token.type);
-        assertEquals("1e-", token.value);
+        try {
+            tokenizer.nextToken();
+            fail("Should throw exception for number with exponent sign and no digits");
+        } catch (JsonParseException e) {
+            // expected
+        }
     }
 
     @Test
