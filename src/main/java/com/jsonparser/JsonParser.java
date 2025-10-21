@@ -6,8 +6,8 @@ import com.jsonparser.exceptions.JsonParseException;
 public class JsonParser {
     public static boolean validate(String json) throws JsonParseException {
         if (json == null) throw new JsonParseException("Input is null");
-        JsonTokenizer tokenizer = new JsonTokenizer(json);
-        JsonParser parser = new JsonParser(tokenizer);
+        var tokenizer = new JsonTokenizer(json);
+        var parser = new JsonParser(tokenizer);
         parser.parseValue();
         if (tokenizer.hasNext()) {
             throw new JsonParseException("Extra data after valid JSON");
@@ -109,8 +109,8 @@ class JsonTokenizer {
 
     public JsonTokenizer(String input) {
         this.input = input;
-        this.len = input.length();
         this.pos = 0;
+        this.len = input.length();
     }
 
     private void skipWhitespace() {
@@ -118,7 +118,6 @@ class JsonTokenizer {
     }
 
     public boolean hasNext() {
-        skipWhitespace();
         return pos < len;
     }
 
@@ -166,9 +165,9 @@ class JsonTokenizer {
 
     private JsonToken stringToken() {
         pos++; // skip initial quote
-        StringBuilder sb = new StringBuilder();
+        var sb = new StringBuilder();
         while (pos < len) {
-            char c = input.charAt(pos);
+            var c = input.charAt(pos);
             if (c == '"') {
                 pos++;
                 return new JsonToken(JsonTokenType.STRING, sb.toString());

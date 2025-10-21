@@ -9,9 +9,9 @@ import java.io.InputStreamReader;
 @Slf4j
 public class Main {
     public static void main(String[] args) {
-        StringBuilder sb = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
-            String line;
+        var sb = new StringBuilder();
+        try (var reader = new BufferedReader(new InputStreamReader(System.in))) {
+            var line = "";
             while ((line = reader.readLine()) != null) {
                 sb.append(line).append("\n");
             }
@@ -19,7 +19,7 @@ public class Main {
             log.error("Error reading input: {}", e);
             System.exit(1);
         }
-        String json = sb.toString().trim();
+        var json = sb.toString().trim();
         try {
             JsonParser.validate(json);
             log.info("Valid JSON");
