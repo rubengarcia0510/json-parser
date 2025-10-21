@@ -120,4 +120,44 @@ public class JsonParserTest {
             // expected
         }
     }
+
+    @Test
+    public void testObjectWithSpaces() throws Exception {
+        assertTrue(JsonValidator.validate("{   }"));
+    }
+
+    @Test
+    public void testArrayWithSpaces() throws Exception {
+        assertTrue(JsonValidator.validate("[   ]"));
+    }
+
+    @Test
+    public void testObjectWithTrailingCommaNoValue() {
+        try {
+            JsonValidator.validate("{\"a\":1,}");
+            fail("Should throw exception for trailing comma in object");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testArrayWithTrailingCommaNoValue() {
+        try {
+            JsonValidator.validate("[1,]");
+            fail("Should throw exception for trailing comma in array");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testObjectWithNullValue() throws Exception {
+        assertTrue(JsonValidator.validate("{\"a\":null}"));
+    }
+
+    @Test
+    public void testArrayWithNullValue() throws Exception {
+        assertTrue(JsonValidator.validate("[null]"));
+    }
 }
