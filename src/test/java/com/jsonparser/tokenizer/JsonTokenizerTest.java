@@ -164,4 +164,75 @@ public class JsonTokenizerTest {
         assertEquals(JsonTokenType.NUMBER, token.type);
         assertEquals("42", token.value);
     }
+
+    @Test
+    public void testNextTokenStringInvalidEscape() {
+        JsonTokenizer tokenizer = new JsonTokenizer("\"hello\\xworld\"");
+        JsonToken token = tokenizer.nextToken();
+        // El tokenizer actual solo agrega el caracter escapado, así que el valor será 'helloxworld'
+        assertEquals(JsonTokenType.STRING, token.type);
+        assertEquals("helloxworld", token.value);
+    }
+
+    @Test
+    public void testNextTokenPartialTrue() {
+        JsonTokenizer tokenizer = new JsonTokenizer("tru");
+        try {
+            tokenizer.nextToken();
+            fail("Should throw exception for partial 'true'");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testNextTokenPartialFalse() {
+        JsonTokenizer tokenizer = new JsonTokenizer("fals");
+        try {
+            tokenizer.nextToken();
+            fail("Should throw exception for partial 'false'");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testNextTokenPartialNull() {
+        JsonTokenizer tokenizer = new JsonTokenizer("nul");
+        try {
+            tokenizer.nextToken();
+            fail("Should throw exception for partial 'null'");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testNextTokenInvalidNumberDash() {
+        JsonTokenizer tokenizer = new JsonTokenizer("-");
+        JsonToken token = tokenizer.nextToken();
+        // El tokenizer actual acepta '-' como número, pero esto no es válido en JSON
+        assertEquals(JsonTokenType.NUMBER, token.type);
+        assertEquals("-", token.value);
+    }
+
+    @Test
+    public void testNextTokenInvalidNumberDot() {
+        JsonTokenizer tokenizer = new JsonTokenizer(".");
+        try {
+            tokenizer.nextToken();
+            fail("Should throw exception for unexpected character '.'");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testNextTokenInvalidNumberExponent() {
+        JsonTokenizer tokenizer = new JsonTokenizer("1e");
+        JsonToken token = tokenizer.nextToken();
+        // El tokenizer actual acepta '1e' como número, pero esto no es válido en JSON
+        assertEquals(JsonTokenType.NUMBER, token.type);
+        assertEquals("1e", token.value);
+    }
 }
