@@ -405,4 +405,61 @@ public class JsonTokenizerTest {
         assertEquals(JsonTokenType.NUMBER, token.type);
         assertEquals("1e2", token.value);
     }
+
+    @Test
+    public void testNextTokenNumberExponentMultipleDigits() {
+        JsonTokenizer tokenizer = new JsonTokenizer("1e123");
+        JsonToken token = tokenizer.nextToken();
+        assertEquals(JsonTokenType.NUMBER, token.type);
+        assertEquals("1e123", token.value);
+    }
+
+    @Test
+    public void testNextTokenNumberExponentSignMultipleDigits() {
+        JsonTokenizer tokenizer = new JsonTokenizer("1e+4567");
+        JsonToken token = tokenizer.nextToken();
+        assertEquals(JsonTokenType.NUMBER, token.type);
+        assertEquals("1e+4567", token.value);
+
+        tokenizer = new JsonTokenizer("1e-890");
+        token = tokenizer.nextToken();
+        assertEquals(JsonTokenType.NUMBER, token.type);
+        assertEquals("1e-890", token.value);
+    }
+
+    @Test
+    public void testNextTokenNumberExponentStopsAtNonDigit() {
+        JsonTokenizer tokenizer = new JsonTokenizer("1e+2a");
+        JsonToken token = tokenizer.nextToken();
+        assertEquals(JsonTokenType.NUMBER, token.type);
+        assertEquals("1e+2", token.value);
+        // El siguiente token debe ser 'a', que es inesperado y lanza excepción
+        try {
+            tokenizer.nextToken();
+            fail("Should throw exception for unexpected character 'a'");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testNextTokenNumberExponentStopsAtSpace() {
+        JsonTokenizer tokenizer = new JsonTokenizer("1e+2 ");
+        JsonToken token = tokenizer.nextToken();
+        assertEquals(JsonTokenType.NUMBER, token.type);
+        assertEquals("1e+2", token.value);
+        // El siguiente token debe ser null (solo espacio)
+        assertNull(tokenizer.nextToken());
+    }
+
+    @Test
+    public void testNextTokenStringEndsWithBackslash() {
+        JsonTokenizer tokenizer = new JsonTokenizer("\"abc\\");
+        try {
+            tokenizer.nextToken();
+            fail("Should throw exception for unterminated string ending with backslash");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
 }
