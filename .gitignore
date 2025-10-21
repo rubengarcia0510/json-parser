@@ -1,0 +1,4 @@
+# Excluir carpetas y archivos generados automáticamente
+/target/
+/.idea/
+
