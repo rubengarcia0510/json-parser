@@ -52,16 +52,33 @@ public class JsonTokenizer implements JsonTokenStream {
 
     private JsonToken numberToken() {
         int start = pos;
-        if (input.charAt(pos) == '-') pos++;
+        boolean firstDash = false;
+        if (input.charAt(pos) == '-') {
+            firstDash = true;
+            pos++;
+        }
         while (pos < len && isDigit(input.charAt(pos))) pos++;
+        if (pos < len && input.charAt(pos) == '-') {
+            throw new JsonParseException("Unexpected character '-' after '-' in number at position " + pos);
+        }
         if (pos < len && input.charAt(pos) == '.') {
             pos++;
+            int decimalStart = pos;
             while (pos < len && isDigit(input.charAt(pos))) pos++;
+            // Si no hay dígitos después del punto, lanzar excepción
+            if (decimalStart == pos) {
+                throw new JsonParseException("Expected digits after decimal point at position " + decimalStart);
+            }
         }
         if (pos < len && (input.charAt(pos) == 'e' || input.charAt(pos) == 'E')) {
             pos++;
             if (pos < len && (input.charAt(pos) == '+' || input.charAt(pos) == '-')) pos++;
+            int expStart = pos;
             while (pos < len && isDigit(input.charAt(pos))) pos++;
+            // Si no hay dígitos después de 'e', 'E', '+', o '-', lanzar excepción
+            if (expStart == pos) {
+                throw new JsonParseException("Expected digits after exponent at position " + expStart);
+            }
         }
         String num = input.substring(start, pos);
         return new JsonToken(JsonTokenType.NUMBER, num);
