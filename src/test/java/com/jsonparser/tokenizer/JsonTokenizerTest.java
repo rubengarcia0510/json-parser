@@ -462,4 +462,14 @@ public class JsonTokenizerTest {
             // expected
         }
     }
+
+    @Test
+    public void testHasNextTrueAndFalse() {
+        JsonTokenizer tokenizer = new JsonTokenizer("123");
+        // Antes de consumir el token, debe ser true
+        assertTrue(tokenizer.hasNext());
+        tokenizer.nextToken();
+        // Después de consumir el token, debe ser false
+        assertFalse(tokenizer.hasNext());
+    }
 }
