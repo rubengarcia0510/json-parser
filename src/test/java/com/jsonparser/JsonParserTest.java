@@ -79,4 +79,45 @@ public class JsonParserTest {
             // expected
         }
     }
+
+    @Test
+    public void testInvalidTokenType() {
+        // Invalid token type: simulate by passing a single comma (not valid JSON)
+        try {
+            JsonValidator.validate(",");
+            fail("Should throw exception for unexpected token type");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testEmptyInput() {
+        try {
+            JsonValidator.validate("");
+            fail("Should throw exception for empty input");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testObjectMissingKey() {
+        try {
+            JsonValidator.validate("{:1}");
+            fail("Should throw exception for missing key in object");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testArrayInvalidValue() {
+        try {
+            JsonValidator.validate("[true,,false]");
+            fail("Should throw exception for invalid value in array");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
 }
