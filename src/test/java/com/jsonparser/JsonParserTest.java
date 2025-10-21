@@ -160,4 +160,81 @@ public class JsonParserTest {
     public void testArrayWithNullValue() throws Exception {
         assertTrue(JsonValidator.validate("[null]"));
     }
+
+    @Test
+    public void testExpectThrowsOnNullToken() {
+        // Simula el caso donde el parser recibe un tokenizador vacío
+        try {
+            JsonParser parser = new JsonParser(new com.jsonparser.tokenizer.JsonTokenStream() {
+                public boolean hasNext() { return false; }
+                public com.jsonparser.token.JsonToken nextToken() { return null; }
+            });
+            parser.parseValue();
+            fail("Should throw exception for empty input (null token)");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testExpectThrowsOnWrongType() {
+        // Simula el caso donde el parser recibe un token de tipo incorrecto
+        try {
+            JsonParser parser = new JsonParser(new com.jsonparser.tokenizer.JsonTokenStream() {
+                boolean first = true;
+                public boolean hasNext() { return first; }
+                public com.jsonparser.token.JsonToken nextToken() {
+                    if (first) {
+                        first = false;
+                        return new com.jsonparser.token.JsonToken(com.jsonparser.token.JsonTokenType.NUMBER, "1");
+                    }
+                    return null;
+                }
+            });
+            parser.parseObject();
+            fail("Should throw exception for wrong token type");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testParseObjectNullTokenInWhile() {
+        // Simula el caso donde el parser encuentra null en el while de parseObject
+        try {
+            JsonParser parser = new JsonParser(new com.jsonparser.tokenizer.JsonTokenStream() {
+                int i = 0;
+                public boolean hasNext() { return i < 2; }
+                public com.jsonparser.token.JsonToken nextToken() {
+                    i++;
+                    if (i == 1) return new com.jsonparser.token.JsonToken(com.jsonparser.token.JsonTokenType.LEFT_BRACE, "{");
+                    return null;
+                }
+            });
+            parser.parseObject();
+            fail("Should throw exception for null token in object");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
+
+    @Test
+    public void testParseArrayNullTokenInWhile() {
+        // Simula el caso donde el parser encuentra null en el while de parseArray
+        try {
+            JsonParser parser = new JsonParser(new com.jsonparser.tokenizer.JsonTokenStream() {
+                int i = 0;
+                public boolean hasNext() { return i < 2; }
+                public com.jsonparser.token.JsonToken nextToken() {
+                    i++;
+                    if (i == 1) return new com.jsonparser.token.JsonToken(com.jsonparser.token.JsonTokenType.LEFT_BRACKET, "[");
+                    return null;
+                }
+            });
+            parser.parseArray();
+            fail("Should throw exception for null token in array");
+        } catch (JsonParseException e) {
+            // expected
+        }
+    }
 }

@@ -39,7 +39,7 @@ public class JsonParser {
         }
     }
 
-    private void parseObject() throws JsonParseException {
+    void parseObject() throws JsonParseException {
         expect(JsonTokenType.LEFT_BRACE);
         if (currentToken != null && currentToken.type == JsonTokenType.RIGHT_BRACE) {
             next(); // empty object
@@ -61,7 +61,7 @@ public class JsonParser {
         expect(JsonTokenType.RIGHT_BRACE);
     }
 
-    private void parseArray() throws JsonParseException {
+    void parseArray() throws JsonParseException {
         expect(JsonTokenType.LEFT_BRACKET);
         if (currentToken != null && currentToken.type == JsonTokenType.RIGHT_BRACKET) {
             next(); // empty array
