@@ -3,8 +3,8 @@ package com.jsonparser.tokenizer;
 import com.jsonparser.token.JsonToken;
 import com.jsonparser.token.JsonTokenType;
 import com.jsonparser.exceptions.JsonParseException;
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class JsonTokenizerTest {
     @Test

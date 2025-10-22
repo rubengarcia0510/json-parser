@@ -1,53 +1,47 @@
 package com.jsonparser;
 
 import com.jsonparser.exceptions.JsonParseException;
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class JsonParserTest {
     @Test
-    public void testValidEmptyObject() throws Exception {
+    public void testValidEmptyObject() {
         assertTrue(JsonValidator.validate("{}"));
     }
 
     @Test
-    public void testValidSimpleObject() throws Exception {
+    public void testValidSimpleObject() {
         assertTrue(JsonValidator.validate("{\"key\":\"value\"}"));
     }
 
     @Test
-    public void testValidTypes() throws Exception {
+    public void testValidTypes() {
         assertTrue(JsonValidator.validate("{\"str\":\"abc\",\"num\":123,\"bool\":true,\"null\":null}"));
     }
 
     @Test
-    public void testValidNested() throws Exception {
+    public void testValidNested() {
         assertTrue(JsonValidator.validate("{\"arr\":[1,2,{\"x\":\"y\"}],\"obj\":{}}"));
     }
 
     @Test
-    public void testValidArray() throws Exception {
+    public void testValidArray() {
         assertTrue(JsonValidator.validate("[1,2,3,\"a\",null,true,false]"));
     }
 
     @Test
     public void testInvalidExtraComma() {
-        try {
+        Exception exception = assertThrows(JsonParseException.class, () -> {
             JsonValidator.validate("{\"a\":1,}\n");
-            fail("Should throw exception");
-        } catch (JsonParseException e) {
-            // expected
-        }
+        });
     }
 
     @Test
     public void testInvalidMissingColon() {
-        try {
-            JsonValidator.validate("{\"a\" 1}" );
-            fail("Should throw exception");
-        } catch (JsonParseException e) {
-            // expected
-        }
+        Exception exception = assertThrows(JsonParseException.class, () -> {
+            JsonValidator.validate("{\"a\" 1}");
+        });
     }
 
     @Test
@@ -122,12 +116,12 @@ public class JsonParserTest {
     }
 
     @Test
-    public void testObjectWithSpaces() throws Exception {
+    public void testObjectWithSpaces() {
         assertTrue(JsonValidator.validate("{   }"));
     }
 
     @Test
-    public void testArrayWithSpaces() throws Exception {
+    public void testArrayWithSpaces() {
         assertTrue(JsonValidator.validate("[   ]"));
     }
 
@@ -152,12 +146,12 @@ public class JsonParserTest {
     }
 
     @Test
-    public void testObjectWithNullValue() throws Exception {
+    public void testObjectWithNullValue() {
         assertTrue(JsonValidator.validate("{\"a\":null}"));
     }
 
     @Test
-    public void testArrayWithNullValue() throws Exception {
+    public void testArrayWithNullValue() {
         assertTrue(JsonValidator.validate("[null]"));
     }
 

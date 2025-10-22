@@ -1,27 +1,25 @@
 package com.jsonparser;
 
 import com.jsonparser.exceptions.JsonParseException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class JsonValidatorTest {
     @Test
     public void testValidateNullInput() {
-        try {
+        JsonParseException exception = assertThrows(JsonParseException.class, () -> {
             JsonValidator.validate(null);
-            fail("Should throw JsonParseException for null input");
-        } catch (JsonParseException e) {
-            assertEquals("Input is null", e.getMessage());
-        }
+        });
+        assertEquals("Input is null", exception.getMessage());
     }
 
-    @Test(expected = JsonParseException.class)
-    public void testExtraDataAfterValidJson() throws Exception {
+    @Test
+    public void testExtraDataAfterValidJson() {
         String json = "{\"key\": \"value\"} extra";
-        JsonValidator.validate(json);
+        assertThrows(JsonParseException.class, () -> {
+            JsonValidator.validate(json);
+        });
     }
-
 }
