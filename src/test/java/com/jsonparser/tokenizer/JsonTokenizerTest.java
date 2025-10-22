@@ -372,4 +372,32 @@ public class JsonTokenizerTest {
         assertEquals("123", token2.value());
         assertNull(tokenizer.nextToken());
     }
+
+    @Test
+    public void testNextTokenExtra() {
+        JsonTokenizer tokenizer = new JsonTokenizer("@");
+        JsonToken token = tokenizer.nextToken();
+        assertEquals(JsonTokenType.EXTRA, token.type());
+        assertEquals("@", token.value());
+    }
+
+    @Test
+    public void testNextTokenNumberNoExponentBranch() {
+        JsonTokenizer tokenizer = new JsonTokenizer("42.7");
+        JsonToken token = tokenizer.nextToken();
+        assertEquals(JsonTokenType.NUMBER, token.type());
+        assertEquals("42.7", token.value());
+    }
+
+    @Test
+    public void testNextTokenNumberNonExponentChar() {
+        JsonTokenizer tokenizer = new JsonTokenizer("3.14x");
+        JsonToken token = tokenizer.nextToken();
+        assertEquals(JsonTokenType.NUMBER, token.type());
+        assertEquals("3.14", token.value());
+        // Next token should be EXTRA for 'x'
+        JsonToken extra = tokenizer.nextToken();
+        assertEquals(JsonTokenType.EXTRA, extra.type());
+        assertEquals("x", extra.value());
+    }
 }
