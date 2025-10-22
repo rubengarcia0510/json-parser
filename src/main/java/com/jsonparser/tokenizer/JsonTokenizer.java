@@ -46,7 +46,9 @@ public class JsonTokenizer implements JsonTokenStream {
                 if (input.startsWith("true", pos)) { pos += 4; return new JsonToken(JsonTokenType.TRUE, "true"); }
                 if (input.startsWith("false", pos)) { pos += 5; return new JsonToken(JsonTokenType.FALSE, "false"); }
                 if (input.startsWith("null", pos)) { pos += 4; return new JsonToken(JsonTokenType.NULL, "null"); }
-                throw new JsonParseException("Unexpected character: " + c + " at position " + pos);
+                // En vez de lanzar excepción, devolver token EXTRA
+                pos++;
+                return new JsonToken(JsonTokenType.EXTRA, String.valueOf(c));
         }
     }
 
