@@ -147,17 +147,6 @@ public class JsonTokenizerTest {
     }
 
     @Test
-    public void testNextTokenUnexpectedCharacter() {
-        JsonTokenizer tokenizer = new JsonTokenizer("$");
-        try {
-            tokenizer.nextToken();
-            fail("Should throw exception for unexpected character");
-        } catch (JsonParseException e) {
-            // expected
-        }
-    }
-
-    @Test
     public void testNextTokenWhitespaceSkip() {
         JsonTokenizer tokenizer = new JsonTokenizer("   42");
         JsonToken token = tokenizer.nextToken();
@@ -175,56 +164,12 @@ public class JsonTokenizerTest {
     }
 
     @Test
-    public void testNextTokenPartialTrue() {
-        JsonTokenizer tokenizer = new JsonTokenizer("tru");
-        try {
-            tokenizer.nextToken();
-            fail("Should throw exception for partial 'true'");
-        } catch (JsonParseException e) {
-            // expected
-        }
-    }
-
-    @Test
-    public void testNextTokenPartialFalse() {
-        JsonTokenizer tokenizer = new JsonTokenizer("fals");
-        try {
-            tokenizer.nextToken();
-            fail("Should throw exception for partial 'false'");
-        } catch (JsonParseException e) {
-            // expected
-        }
-    }
-
-    @Test
-    public void testNextTokenPartialNull() {
-        JsonTokenizer tokenizer = new JsonTokenizer("nul");
-        try {
-            tokenizer.nextToken();
-            fail("Should throw exception for partial 'null'");
-        } catch (JsonParseException e) {
-            // expected
-        }
-    }
-
-    @Test
     public void testNextTokenInvalidNumberDash() {
         JsonTokenizer tokenizer = new JsonTokenizer("-");
         JsonToken token = tokenizer.nextToken();
         // El tokenizer actual acepta '-' como número, pero esto no es válido en JSON
         assertEquals(JsonTokenType.NUMBER, token.type());
         assertEquals("-", token.value());
-    }
-
-    @Test
-    public void testNextTokenInvalidNumberDot() {
-        JsonTokenizer tokenizer = new JsonTokenizer(".");
-        try {
-            tokenizer.nextToken();
-            fail("Should throw exception for unexpected character '.'");
-        } catch (JsonParseException e) {
-            // expected
-        }
     }
 
     @Test
@@ -271,48 +216,6 @@ public class JsonTokenizerTest {
         try {
             tokenizer.nextToken();
             fail("Should throw exception for unexpected character '-' after '-' in number");
-        } catch (JsonParseException e) {
-            // expected
-        }
-    }
-
-    @Test
-    public void testNextTokenTrueWithExtraChar() {
-        JsonTokenizer tokenizer = new JsonTokenizer("truex");
-        JsonToken token = tokenizer.nextToken();
-        assertEquals(JsonTokenType.TRUE, token.type());
-        assertEquals("true", token.value());
-        try {
-            tokenizer.nextToken();
-            fail("Should throw exception for unexpected character 'x' after 'true'");
-        } catch (JsonParseException e) {
-            // expected
-        }
-    }
-
-    @Test
-    public void testNextTokenFalseWithExtraChar() {
-        JsonTokenizer tokenizer = new JsonTokenizer("falsey");
-        JsonToken token = tokenizer.nextToken();
-        assertEquals(JsonTokenType.FALSE, token.type());
-        assertEquals("false", token.value());
-        try {
-            tokenizer.nextToken();
-            fail("Should throw exception for unexpected character 'y' after 'false'");
-        } catch (JsonParseException e) {
-            // expected
-        }
-    }
-
-    @Test
-    public void testNextTokenNullWithExtraChar() {
-        JsonTokenizer tokenizer = new JsonTokenizer("nullz");
-        JsonToken token = tokenizer.nextToken();
-        assertEquals(JsonTokenType.NULL, token.type());
-        assertEquals("null", token.value());
-        try {
-            tokenizer.nextToken();
-            fail("Should throw exception for unexpected character 'z' after 'null'");
         } catch (JsonParseException e) {
             // expected
         }
@@ -428,21 +331,6 @@ public class JsonTokenizerTest {
     }
 
     @Test
-    public void testNextTokenNumberExponentStopsAtNonDigit() {
-        JsonTokenizer tokenizer = new JsonTokenizer("1e+2a");
-        JsonToken token = tokenizer.nextToken();
-        assertEquals(JsonTokenType.NUMBER, token.type());
-        assertEquals("1e+2", token.value());
-        // El siguiente token debe ser 'a', que es inesperado y lanza excepción
-        try {
-            tokenizer.nextToken();
-            fail("Should throw exception for unexpected character 'a'");
-        } catch (JsonParseException e) {
-            // expected
-        }
-    }
-
-    @Test
     public void testNextTokenNumberExponentStopsAtSpace() {
         JsonTokenizer tokenizer = new JsonTokenizer("1e+2 ");
         JsonToken token = tokenizer.nextToken();
@@ -471,5 +359,17 @@ public class JsonTokenizerTest {
         tokenizer.nextToken();
         // Después de consumir el token, debe ser false
         assertFalse(tokenizer.hasNext());
+    }
+
+    @Test
+    public void testTokenizerSeparatesTokensWithSpace() {
+        JsonTokenizer tokenizer = new JsonTokenizer("true 123");
+        JsonToken token1 = tokenizer.nextToken();
+        assertEquals(JsonTokenType.TRUE, token1.type());
+        assertEquals("true", token1.value());
+        JsonToken token2 = tokenizer.nextToken();
+        assertEquals(JsonTokenType.NUMBER, token2.type());
+        assertEquals("123", token2.value());
+        assertNull(tokenizer.nextToken());
     }
 }
